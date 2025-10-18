@@ -1,0 +1,2 @@
+# InBeta
+A personal blog
