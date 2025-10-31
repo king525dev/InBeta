@@ -144,7 +144,7 @@ article small {
 }
 
 article:hover small{
-     color: var(--essay-bg);
+     color: var(--white);
      background-color: var(--green);
 }
 

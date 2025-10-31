@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
      <meta charset="UTF-8" />
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="form.css">
 
      <!--{ Roboto Mono Font }-->
      <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,17 +12,62 @@
      <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
 
      <!--{ FONT AWESOME }-->
-     <script src="https://kit.fontawesome.com/725fb09d99.js"crossorigin="anonymous"></script>
+     <script src="https://kit.fontawesome.com/725fb09d99.js" crossorigin="anonymous"></script>
 
-     <title>InBeta</title>
+     <title>InBeta | Edit</title>
 </head>
+
 <body>
-     <form action="" method="post">
-          <input type="text" name="title" id="title">
-          <input type="date" name="date" id="date">
-          <input type="text" name="author" id="author">
-          <input type="text" name="description" id="description">
-          <textarea name="" id=""></textarea>
-     </form>
+     <div class="console-container">
+          <form id="editor-form" action="" method="post">
+               <div class="input-group">
+                    <label for="title">Title:</label>
+                    <input type="text" name="title" id="title" placeholder="Enter the title...">
+               </div>
+
+               <div class="input-group">
+                    <label for="date">Date:</label>
+                    <input type="date" name="date" id="date">
+               </div>
+
+               <div class="input-group">
+                    <label for="author">Author:</label>
+                    <input type="text" name="author" id="author" placeholder="Enter your name...">
+               </div>
+
+               <div class="input-group">
+                    <label for="tag">Tag:</label>
+                    <select id="tag" name="tag">
+                         <option value="Essay">Essay</option>
+                         <option value="Tutorial">Tutorial</option>
+                         <option value="Notes">Notes</option>
+                    </select>
+               </div>
+
+               <div class="input-group">
+                    <label for="description">Description:</label>
+                    <input type="text" name="description" id="description"
+                         placeholder="Short description of your article...">
+               </div>
+
+               <div class="input-group">
+                    <label for="content">Content:</label>
+                    <textarea name="content" id="content" placeholder="Write your article content here..."></textarea>
+               </div>
+
+               <div class="drag-drop-container" id="drag-drop-area">
+                    <span>📂 Drag and drop a markdown file here or click to upload</span>
+                    <input type="file" id="file-input" accept=".md, text/markdown" hidden>
+               </div>
+
+               <div class="action-buttons">
+                    <button type="button" id="open-md-editor" onclick="openMdEditor()">Open Markdown Editor</button>
+                    <button type="submit">Save Article</button>
+               </div>
+          </form>
+     </div>
+
+     <script src="form.js"></script>
 </body>
+
 </html>
