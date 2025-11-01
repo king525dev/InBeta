@@ -20,7 +20,8 @@
 }
 
 body{
-     overflow-x: hidden;
+     /* overflow-x: hidden; */
+     font-family: 'Roboto Mono', monospace;
      background-color: var(--white);
      padding: 0;
      margin: 0;
@@ -79,6 +80,8 @@ main {
      flex-direction: column;
      padding: 2em 10vw;
 }
+
+/* INDEX */
 
 article {
      border-bottom: dashed 0.2em var(--black);
@@ -159,6 +162,53 @@ footer{
      color: var(--green);
      font-family: var(--logo-font);
      margin-top: 2em;
+}
+
+/* EDIT */
+
+.console-container {
+     background-color: transparent;
+     width: 85%;
+     padding: 1.4em 5%;
+}
+
+.input-group {
+     margin-bottom: 1.5em;
+}
+
+input.edit,
+textarea.edit,
+select.edit {
+     padding: 1.2em;
+     background-color: transparent;
+     outline: none;
+     color: var(--black);
+     font-size: 1.5em;
+     border: none;
+}
+
+input#title {
+     font-size: 3em;
+     font-weight: 500;
+}
+
+div.line-1 {
+     width: 100%;
+     display: flex;
+     flex-direction: row;
+     justify-content: space-between;
+}
+
+div.line-1 div{
+     border: 1px solid var(--black);
+     display: flex;
+     flex-direction: row;
+     align-items: center;
+     padding: 0 2em;
+}
+
+textarea {
+     height: 80vh;
 }
 
 @media (max-width: 1000px) {

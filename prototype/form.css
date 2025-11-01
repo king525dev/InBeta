@@ -1,5 +1,5 @@
 /* Basic styles for the console theme */
-body {
+/* body {
      font-family: 'Roboto Mono', monospace;
      background-color: #1e1e1e;
      color: #dcdcdc;
@@ -9,32 +9,31 @@ body {
      justify-content: center;
      align-items: center;
      height: 100vh;
-}
+} */
 
-.console-container {
+/* .console-container {
      background-color: #000;
      width: 80%;
      max-width: 900px;
      padding: 30px;
      border-radius: 10px;
      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
+} */
 
-.input-group {
+/* .input-group {
      margin-bottom: 15px;
-}
+} */
 
-input,
-textarea,
-select {
+/* input.edit,
+textarea.edit,
+select.edit {
      width: 100%;
      padding: 10px;
-     border: 1px solid #444;
-     background-color: #222;
+     background-color: transparent;
      color: #dcdcdc;
      font-size: 14px;
      border-radius: 5px;
-}
+} */
 
 textarea {
      height: 200px;
