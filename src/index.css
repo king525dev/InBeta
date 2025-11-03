@@ -208,9 +208,11 @@ div.line-1 div {
   padding: 0 2em;
 }
 
-textarea {
-  height: 80vh;
+.line {
+  border-bottom: 1px dashed var(--black);
+  width: 100%;
 }
+
 
 @media (max-width: 1000px) {
   nav {

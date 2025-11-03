@@ -4,7 +4,7 @@
 <head>
      <meta charset="UTF-8" />
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <link rel="stylesheet" href="form.css">
+     <!-- <link rel="stylesheet" href="form.css"> -->
      <link rel="stylesheet" href="index.css">
 
      <!--{ Roboto Mono Font }-->
@@ -55,23 +55,17 @@
                     </div>
                </div>
 
-               <div class="input-group">
-                    <input type="text" class="edit" name="author" id="author" placeholder="Authors">
+               <div class="input-group line">
+                    <input type="text" class="edit line" name="author" id="author" placeholder="Authors">
                </div>
 
-               <div class="input-group">
-                    <input class="edit" type="text" name="description" id="description"
+               <div class="input-group line">
+                    <input class="edit" type="text line" name="description" id="description"
                          placeholder="Short description of your article...">
                </div>
 
-               <div class="input-group">
-                    <textarea class="edit" name="content" id="content"
-                         placeholder="Write your article content here..."></textarea>
-               </div>
-
-               <div class="drag-drop-container" id="drag-drop-area">
-                    <span>📂 Drag and drop a markdown file here or click to upload</span>
-                    <input type="file" id="file-input" accept=".md, text/markdown" hidden>
+               <div class="input-group line">
+                    <input type="text" class="edit" name="link" id="link" placeholder="Type in the link to your article here">
                </div>
 
                <div class="action-buttons">
@@ -81,7 +75,6 @@
           </form>
      </div>
 
-     <script src="form.js"></script>
 </body>
 
 </html>
