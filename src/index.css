@@ -93,3 +93,16 @@ nav div {
     padding: 2em 0em;
   }
 }
+
+footer {
+  height: 25vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.7em;
+  background-color: #f1f1f1;
+  color: var(--green);
+  font-family: var(--logo-font);
+  margin-top: 2em;
+}

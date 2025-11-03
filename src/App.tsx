@@ -1,4 +1,5 @@
 import HomePage from "./views/HomePage.tsx";
+import EditPage from "./views/EditPage.tsx";
 import "./styles/Home.css";
 import "./styles/Edit.css"
 
@@ -6,7 +7,7 @@ function App() {
 
   return (
     <>
-      <HomePage />
+      <EditPage />
     </>
   )
 }
