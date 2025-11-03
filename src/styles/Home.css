@@ -1,0 +1,89 @@
+/* INDEX */
+
+main {
+     display: flex;
+     flex-direction: column;
+     padding: 2em 10vw;
+}
+
+article {
+     border-bottom: dashed 0.2em var(--black);
+     padding: 2.3em;
+     margin: 0 4rem;
+     font-family: var(--main-font);
+     transition: all 0.3s ease;
+     cursor: pointer;
+}
+
+article .title {
+     font-size: 3em;
+     font-weight: 900;
+     margin: 0;
+     color: var(--green);
+}
+
+article:hover .title {
+     text-decoration: underline;
+}
+
+article .subtitle {
+     display: flex;
+     flex-direction: row;
+     justify-content: flex-start;
+     font-size: 1.3em;
+     gap: 2em;
+     margin: 0;
+}
+
+article .subtitle .date {
+     color: #686868;
+}
+
+article .subtitle .tag {
+     font-size: 0.8em;
+     padding: 0.3em 1em;
+     border-radius: 10%;
+}
+
+article .subtitle .essay {
+     color: var(--essay-font);
+     background-color: var(--essay-bg);
+}
+
+article .subtitle .tutorial {
+     color: var(--tutorial-font);
+     background-color: var(--tutorial-bg);
+}
+
+article .subtitle .notes {
+     color: var(--notes-font);
+     background-color: var(--notes-bg);
+}
+
+article p.description {
+     font-size: 1.4em;
+}
+
+article small {
+     font-size: 1.3em;
+     color: var(--green);
+     padding: 0.3em;
+}
+
+article:hover small {
+     color: var(--white);
+     background-color: var(--green);
+}
+
+footer {
+     height: 25vh;
+     width: 100%;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     font-size: 1.7em;
+     background-color: #f1f1f1;
+     color: var(--green);
+     font-family: var(--logo-font);
+     margin-top: 2em;
+}
