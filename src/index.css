@@ -1,68 +1,232 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 10px;
+  scroll-behavior: smooth;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --white: #f9fafb;
+  --black: #111;
+  --green: #27974f;
+  --essay-bg: #fef9c3;
+  --essay-font: #854d0e;
+  --tutorial-bg: #fee2e2;
+  --tutorial-font: #991b1b;
+  --notes-bg: #e2effe;
+  --notes-font: #1b4f99;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --main-font: 'Roboto Mono', 'Courier', monospace;
+  --logo-font: 'Courier New', 'Courier', monospace;
 }
 
 body {
+  /* overflow-x: hidden; */
+  font-family: 'Roboto Mono', monospace;
+  background-color: var(--white);
+  padding: 0;
   margin: 0;
+}
+
+nav {
+  /* width: 100%; */
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2em 2em;
+  font-size: 1.7em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 100;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.logo {
+  font-weight: 600;
+  font-family: var(--logo-font);
+  color: var(--black);
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.logo span {
+  color: var(--green);
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  padding: 0 1em 0 1em;
+}
+
+nav .nav-links a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 1.3em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+nav .nav-links a:hover {
+  color: var(--green);
+}
+
+
+nav div {
+  width: 10%;
+  display: flex;
+  justify-content: space-around;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  padding: 2em 10vw;
+}
+
+/* INDEX */
+
+article {
+  border-bottom: dashed 0.2em var(--black);
+  padding: 2.3em;
+  margin: 0 4rem;
+  font-family: var(--main-font);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+article .title {
+  font-size: 3em;
+  font-weight: 900;
+  margin: 0;
+  color: var(--green);
+}
+
+article:hover .title {
+  text-decoration: underline;
+}
+
+article .subtitle {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  font-size: 1.3em;
+  gap: 2em;
+  margin: 0;
+}
+
+article .subtitle .date {
+  color: #686868;
+}
+
+article .subtitle .tag {
+  font-size: 0.8em;
+  padding: 0.3em 1em;
+  border-radius: 10%;
+}
+
+article .subtitle .essay {
+  color: var(--essay-font);
+  background-color: var(--essay-bg);
+}
+
+article .subtitle .tutorial {
+  color: var(--tutorial-font);
+  background-color: var(--tutorial-bg);
+}
+
+article .subtitle .notes {
+  color: var(--notes-font);
+  background-color: var(--notes-bg);
+}
+
+article p.description {
+  font-size: 1.4em;
+}
+
+article small {
+  font-size: 1.3em;
+  color: var(--green);
+  padding: 0.3em;
+}
+
+article:hover small {
+  color: var(--white);
+  background-color: var(--green);
+}
+
+footer {
+  height: 25vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.7em;
+  background-color: #f1f1f1;
+  color: var(--green);
+  font-family: var(--logo-font);
+  margin-top: 2em;
+}
+
+/* EDIT */
+
+.console-container {
+  background-color: transparent;
+  width: 85%;
+  padding: 1.4em 5%;
+}
+
+.input-group {
+  margin-bottom: 1.5em;
+}
+
+input.edit,
+textarea.edit,
+select.edit {
+  padding: 1.2em;
+  background-color: transparent;
+  outline: none;
+  color: var(--black);
+  font-size: 1.5em;
+  border: none;
+}
+
+input#title {
+  font-size: 3em;
+  font-weight: 500;
+}
+
+div.line-1 {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+div.line-1 div {
+  border: 1px solid var(--black);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 2em;
+}
+
+textarea {
+  height: 80vh;
+}
+
+@media (max-width: 1000px) {
+  nav {
+    padding: 1em 1.2em;
+    font-size: 1em;
   }
-  a:hover {
-    color: #747bff;
+
+  .nav-links {
+    gap: 1em;
   }
-  button {
-    background-color: #f9f9f9;
+
+  nav .logo {
+    font-size: 1.1em;
+  }
+
+  main {
+    padding: 2em 0em;
   }
 }
