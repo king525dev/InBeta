@@ -1,17 +1,47 @@
-body {
+.content-header{
+     display: flex;
+     flex-direction: row;
+     justify-content: space-between;
+}
+
+.content-header .author{
+     font-style: italic;
+}
+
+.content-header .date{
+     color: #686868;
+}
+
+.content-header .tag {
+     font-size: 80%;
+     padding: 0.3em 1em;
+     border-radius: 10%;
+}
+
+.essay {
+     color: var(--essay-font);
+     background-color: var(--essay-bg);
+}
+
+.tutorial {
+     color: var(--tutorial-font);
+     background-color: var(--tutorial-bg);
+}
+
+.notes {
+     color: var(--notes-font);
+     background-color: var(--notes-bg);
+}
+
+.content-container {
      padding: 0 20%;
      font-size: 1.5em;
 }
 
-md-block h1,
-md-block h2,
-md-block h3,
-md-block h4,
-md-block h5,
-md-block h6 {
+.content-container h1{
      color: var(--green);
 }
 
-md-block h1 {
-     font-size: 4em;
+.content-container h1 {
+     font-size: 3em;
 }

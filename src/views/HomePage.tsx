@@ -1,13 +1,12 @@
-import React from 'react';
 import NavBar from '../components/NavBar.tsx';
-import Article from "../components/Article.tsx";
+import Project from "../components/Project.tsx";
 import Footer from '../components/Footer.tsx';
 
 const HomePage = () => {
      return (
           <>
                <NavBar />
-               <Article />
+               <Project />
                <Footer />
           </>
      )
