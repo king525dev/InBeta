@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import ContentHeader from './ContentHeader';
+import ContentFooter from './ContentFooter';
 import type { Components } from 'react-markdown'
 
 const renderHeader: Components = {
@@ -83,6 +84,7 @@ Renewable energy is not just an alternative—it’s the future. By accelerating
                <ReactMarkdown components={renderHeader}>
                     {content}
                </ReactMarkdown>
+               <ContentFooter />
           </main>
      )
 }
