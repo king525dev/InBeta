@@ -11,7 +11,7 @@ import db from './firebase.ts';
 interface Article {
      id: string,
      title: string,
-     date: Date, 
+     date: string, 
      tag: string, 
      author: string,
      description: string,
