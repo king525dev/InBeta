@@ -4,7 +4,6 @@ import {
      collection,
      getDocs,
      getDoc,
-     Firestore
 } from "firebase/firestore";
 import db from './firebase.ts';
 
