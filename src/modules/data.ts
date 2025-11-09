@@ -3,12 +3,24 @@ import {
      setDoc,
      collection,
      getDocs,
-     getDoc
+     getDoc,
+     Firestore
 } from "firebase/firestore";
-import db from './firebase.js';
+import db from './firebase.ts';
+
+interface Article {
+     id: string,
+     title: string,
+     date: Date, 
+     tag: string, 
+     author: string,
+     description: string,
+     keywords: Array<Text>,
+     link: string
+}
 
 const readData = async () => {
-     const out = []
+     const out: any[] = []
      const collectionRef = collection(db, "articles");
      const docsSnap = await getDocs(collectionRef);
      docsSnap.forEach((doc) => {
@@ -18,16 +30,16 @@ const readData = async () => {
      return out;
 }
 
-const uploadData = async (values) => {
+const uploadData = async (values: Article) => {
      try {
-          const docRef = await setDoc(doc(db, "articles", values.id), values);
+          await setDoc(doc(db, "articles", values.id), values);
           alert("Articles Successfully Created");
      } catch (e) {
           console.error("Error adding document: ", e);
      }
 }
 
-const readDoc = async (id) => {
+const readDoc = async (id: string) => {
      
      const docRef = doc(db, "articles", id);
      const docSnap = await getDoc(docRef);
