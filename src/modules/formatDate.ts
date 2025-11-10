@@ -8,7 +8,7 @@ function getCurrentDateISO(): string {
      return `${year}-${month}-${day}`;
 }
 
-function formatFullDate(dateString: string): string {
+function formatDate(dateString: string): string {
      // Parse the input date string
      let date = new Date(dateString);
 
@@ -27,5 +27,4 @@ function formatFullDate(dateString: string): string {
      return formattedDate;
 }
 
-// Example usage:
-console.log(formatFullDate("2025-10-24")); // Output: "24 October 2025"
+export default formatDate;
