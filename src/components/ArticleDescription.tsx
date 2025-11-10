@@ -1,6 +1,15 @@
-import React from 'react'
+interface Article {
+     id: string,
+     title: string,
+     date: string, 
+     tag: string, 
+     author: string,
+     description: string,
+     keywords: Array<Text>,
+     link: string
+}
 
-const Article = () => {
+const ArticleDescription = (obj:Article) => {
      return (
           <article>
                <h3 className="title">How to be like QWERTY</h3>
@@ -15,4 +24,4 @@ const Article = () => {
      )
 }
 
-export default Article
+export default ArticleDescription
