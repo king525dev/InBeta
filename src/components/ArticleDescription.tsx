@@ -1,6 +1,6 @@
 import type Article from '../interfaces/Article';
 
-const ArticleDescription = (obj:Article) => {
+const ArticleDescription = ({ obj }: { obj: Article}) => {
      return (
           <article>
                <h3 className="title">{obj.title}</h3>

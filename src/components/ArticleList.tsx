@@ -28,10 +28,10 @@ const ArticleList = () => {
           <>
                {
                     data.map((article:Article) => {
-                              return (
-                                   <ArticleDescription key={article.id} obj={article} />
-                              )
-                         })
+                         return (
+                              <ArticleDescription key={article.id} obj={article} />
+                         )
+                    })
                }
           </>
      )
