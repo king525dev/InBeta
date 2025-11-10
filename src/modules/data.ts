@@ -9,7 +9,7 @@ import db from './firebase.ts';
 import type Article from '../interfaces/Article';
 
 
-const readData = async () => {
+const readData = async (): Promise<any[]> => {
      const out: any[] = []
      const collectionRef = collection(db, "articles");
      const docsSnap = await getDocs(collectionRef);
