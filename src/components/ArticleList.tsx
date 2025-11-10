@@ -2,6 +2,7 @@ import database from "../modules/data";
 import { useState, useEffect } from 'react'
 import Spinner from './Spinner';
 import ArticleDescription from "./ArticleDescription";
+import type Article from '../interfaces/Article';
 
 const ArticleList = () => {
      const [data, setData] = useState<any[]>([])
@@ -26,7 +27,7 @@ const ArticleList = () => {
      return (
           <>
                {
-                    data.map((article) => {
+                    data.map((article:Article) => {
                               return (
                                    <ArticleDescription key={article.id} obj={article} />
                               )

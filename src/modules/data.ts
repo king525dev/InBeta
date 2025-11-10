@@ -6,17 +6,8 @@ import {
      getDoc,
 } from "firebase/firestore";
 import db from './firebase.ts';
+import type Article from '../interfaces/Article';
 
-interface Article {
-     id: string,
-     title: string,
-     date: string, 
-     tag: string, 
-     author: string,
-     description: string,
-     keywords: Array<Text>,
-     link: string
-}
 
 const readData = async () => {
      const out: any[] = []
