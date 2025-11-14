@@ -1,3 +1,9 @@
+import { 
+  Route, 
+  createBrowserRouter, 
+  createRoutesFromElements, 
+  RouterProvider 
+} from 'react-router-dom';
 import HomePage from "./views/HomePage.tsx";
 import EditPage from "./views/EditPage.tsx";
 import ArticlePage from "./views/ArticlePage.tsx";
@@ -8,9 +14,9 @@ import "./styles/Article.css"
 function App() {
 
   return (
-    <>
-      <HomePage />
-    </>
+    <ErrorBoundary  FallbackComponent={ErrorPage}>
+      <RouterProvider router={router}/>
+    </ErrorBoundary>
   )
 }
 
