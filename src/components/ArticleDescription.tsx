@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom';
 import { useParams } from 'react-router-dom';
 
 const ArticleDescription = ({ obj }: { obj: Article}) => {
+
+     
+
      return (
-          <Link to={"/article"}>
+          <Link to={`/article/${obj.id}`}>
                <article>
                     <h3 className="title">{obj.title}</h3>
                     <span className="subtitle">

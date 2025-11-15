@@ -1,4 +1,4 @@
-# The Future of Renewable Energy: Powering a Sustainable World\
+# The Future of Renewable Energy: Powering a Sustainable World
 
 ---
 

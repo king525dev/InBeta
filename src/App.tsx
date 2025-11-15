@@ -18,7 +18,7 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <>
       <Route index element={<HomePage />} />
-      <Route path='/article' element={<ArticlePage />} />
+      <Route path='/article/:id' element={<ArticlePage />} />
       <Route path='/edit' element={<EditPage />} />
       <Route path='*' element={<NotFoundPage />} />
     </>

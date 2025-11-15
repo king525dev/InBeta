@@ -1,5 +1,6 @@
 import database from './data.ts';
 
+let ID:number;
 let cachedData: any[] = [];
 
 const loadData = async () => {
@@ -8,9 +9,21 @@ const loadData = async () => {
 
 loadData();
 
-const generateID = (): string => {
+const generateID = () => {
      const articleLength = cachedData.length + 1;
-     return articleLength.toString();
+     return articleLength;
 };
 
-export default generateID;
+ID = generateID();
+
+const checkID =  async () => {
+     const exist = await database.readDoc(ID.toString());
+     if(exist){
+          ID += 1;
+          checkID();
+     }
+}
+
+checkID();
+
+export default ID.toString();
