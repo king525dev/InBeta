@@ -4,17 +4,31 @@ import {
   createRoutesFromElements, 
   RouterProvider 
 } from 'react-router-dom';
-import HomePage from "./views/HomePage.tsx";
-import EditPage from "./views/EditPage.tsx";
-import ArticlePage from "./views/ArticlePage.tsx";
+import { ErrorBoundary } from 'react-error-boundary';
+import HomePage from "./pages/HomePage.tsx";
+import EditPage from "./pages/EditPage.tsx";
+import ArticlePage from "./pages/ArticlePage.tsx";
+import NotFoundPage from './pages/NotFoundPage.tsx'
 import "./styles/Home.css";
 import "./styles/Edit.css";
-import "./styles/Article.css"
+import "./styles/Article.css";
+import "./styles/404.css";
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route index element={<HomePage />} />
+      <Route path='/article' element={<ArticlePage />} />
+      <Route path='/edit' element={<EditPage />} />
+      <Route path='*' element={<NotFoundPage />} />
+    </>
+  )
+);
 
 function App() {
 
   return (
-    <ErrorBoundary  FallbackComponent={ErrorPage}>
+    <ErrorBoundary  FallbackComponent={NotFoundPage}>
       <RouterProvider router={router}/>
     </ErrorBoundary>
   )
