@@ -8,16 +8,16 @@ import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 import "highlight.js/styles/github.css";
 
-const renderHeader: Components = {
-     h1: ({ node: _, ...props }) => (
-          <>
-               <h1 {...props} />
-               <ContentHeader />
-          </>
-     ),
-}
-
 const Content = ({ article }: { article: Article }) => {
+
+     const renderHeader: Components = {
+          h1: ({ node: _, ...props }) => (
+               <>
+                    <h1 {...props} />
+                    <ContentHeader author={article.author} date={article.date}/>
+               </>
+          ),
+     }
 
      const [content, setContent] = useState("");
 

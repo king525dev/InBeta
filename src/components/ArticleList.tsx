@@ -20,21 +20,29 @@ const ArticleList = () => {
           fetchData();
      }, [])
 
-     if (!data) {
+     if (data.length === 0) {
           return <Spinner />;
      }
 
-     return (
-          <>
-               {
-                    data.map((article:Article) => {
-                         return (
-                              <ArticleDescription key={article.id} obj={article} />
-                         )
-                    })
-               }
-          </>
-     )
+     if (data) {
+
+          const reversedData = [...data].reverse();
+
+          return (
+                    <>
+                         {
+                              reversedData.map((article:Article) => {
+                                   return (
+                                        <ArticleDescription key={article.id} obj={article} />
+                                   )
+                              })
+                         }
+                    </>
+          )
+     } else {
+          return <Spinner />;
+     }
+
 }
 
 export default ArticleList;

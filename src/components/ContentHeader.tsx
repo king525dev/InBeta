@@ -1,9 +1,10 @@
+import formatDate from '../modules/formatDate';
 
-const ContentHeader = () => {
+const ContentHeader = ({author, date}:{author:string, date:string}) => {
      return (
           <div className="content-header">
                <span>
-                    <span className="author">by king525dev</span> - <span className="date">November 3rd, 2025</span>
+                    <span className="author">by {author}</span> - <span className="date">{formatDate(date)}</span>
                </span>
                <span className="tag notes">
                     Note

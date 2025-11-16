@@ -4,9 +4,10 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom';
 import database from "../modules/data";
 import Spinner from '../components/Spinner';
-import type { DocumentData } from 'firebase/firestore';
+import type Article from '../interfaces/Article';
+import type { DocumentData } from "firebase/firestore";
 
-const errorArticle = {
+const errorArticle: Article = {
      id: "1",
      title: "Couldn't Fetch Article",
      date: "2025-11-09", 
@@ -17,21 +18,17 @@ const errorArticle = {
      link: "/articles/error.md"
 }
 
-const Article = () => {
-     const [value, setValue] = useState()
+const ArticlePage = () => {
+     const [value, setValue] = useState<Article | DocumentData | undefined>()
      const { id } = useParams();
 
      useEffect(() => {
           const fetchData = async () => {
                try {
                     const out = await database.readDoc(id ?? "1");
-                    if (out) {
-                         setValue(out);
-                    }else{
-                         setValue(errorArticle);
-                    }
-                    
+                    setValue(out);
                } catch (err) {
+                    setValue(errorArticle);
                     console.error('Error fetching data:', err);
                }
           }
@@ -42,8 +39,8 @@ const Article = () => {
      if (value){
           return (
                <>
-                    <Content article={value} />
-                    <Footer />
+                    <Content article={value  as Article} />
+                    <Footer/>
                </>
           )
      }else{
@@ -51,4 +48,4 @@ const Article = () => {
      }
 }
 
-export default Article
+export default ArticlePage;

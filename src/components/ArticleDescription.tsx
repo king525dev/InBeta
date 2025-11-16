@@ -1,7 +1,6 @@
 import type Article from '../interfaces/Article';
 import formatDate from '../modules/formatDate';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router-dom';
 
 const ArticleDescription = ({ obj }: { obj: Article}) => {
 

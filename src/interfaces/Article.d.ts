@@ -9,7 +9,7 @@ interface Article {
      description: string,
      keywords: string,
      link: string,
-     createdAt: FieldValue
+     createdAt?: FieldValue
 }
 
 export default Article;
