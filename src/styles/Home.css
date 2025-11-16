@@ -74,3 +74,95 @@ article:hover small {
      color: var(--white);
      background-color: var(--green);
 }
+
+/* ---------------------- */
+/* 📱 TABLET (<= 1000px)  */
+/* ---------------------- */
+
+@media (max-width: 1000px) {
+
+     main {
+          padding: 2em 4vw;
+     }
+
+     article {
+          margin: 0 1rem;
+          padding: 2em 1.5em;
+     }
+
+     article .title {
+          font-size: 2.4em;
+     }
+
+     article .subtitle {
+          font-size: 1.1em;
+          gap: 1.2em;
+     }
+
+     article p.description {
+          font-size: 1.25em;
+     }
+}
+
+
+/* ---------------------- */
+/* 📱 PHONE (<= 600px)    */
+/* ---------------------- */
+
+@media (max-width: 600px) {
+
+     main {
+          padding: 1.5em 1.2em;
+     }
+
+     article {
+          margin: 0;
+          padding: 1.8em 1.2em;
+     }
+
+     article .title {
+          font-size: 1.9em;
+          line-height: 1.3em;
+     }
+
+     /* Subtitle stacks vertically on very small screens */
+     article .subtitle {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5em;
+          font-size: 1em;
+     }
+
+     article p.description {
+          font-size: 1.15em;
+          line-height: 1.5em;
+     }
+
+     article small {
+          font-size: 1.1em;
+     }
+}
+
+
+/* ------------------------------- */
+/* 📱 VERY SMALL PHONE (< 400px)   */
+/* ------------------------------- */
+
+@media (max-width: 400px) {
+
+     main {
+          padding: 1.2em;
+     }
+
+     article {
+          padding: 1.4em 1em;
+     }
+
+     article .title {
+          font-size: 1.7em;
+     }
+
+     article p.description {
+          font-size: 1.05em;
+     }
+}

@@ -104,3 +104,103 @@ th {
      font-size: 1.7em;
      color: var(--green);
 }
+
+/* Tablet (≤ 1000px) */
+@media (max-width: 1000px) {
+
+     .content-container {
+          padding: 0 10%;
+          font-size: 1.35em;
+     }
+
+     .content-container h1 {
+          font-size: 2.7em;
+          line-height: 1.2em;
+     }
+
+     .content-header {
+          flex-direction: column;
+          gap: 0.5em;
+          align-items: flex-start;
+     }
+
+     .content-footer {
+          padding: 1em 2em;
+          font-size: 0.9em;
+     }
+}
+
+/* Phone (≤ 700px) */
+@media (max-width: 700px) {
+
+     .content-container {
+          padding: 0 1.5em;
+          font-size: 1.25em;
+     }
+
+     .content-container h1 {
+          font-size: 2.3em;
+     }
+
+     .content-header {
+          flex-direction: column;
+          gap: 0.5em;
+          font-size: 0.95em;
+     }
+
+     .content-header .tag {
+          align-self: flex-start;
+          margin-top: 0.2em;
+     }
+
+     .content-footer {
+          flex-direction: column;
+          gap: 1em;
+          padding: 1.5em 1em;
+          margin-top: 3em;
+          text-align: center;
+     }
+
+     .content-footer a span.button {
+          justify-content: center;
+          width: 100%;
+          padding: 0.8em 0;
+     }
+}
+
+/* Very small phones (≤ 450px) */
+@media (max-width: 450px) {
+
+     .content-container {
+          padding: 0 1em;
+          font-size: 1.1em;
+     }
+
+     .content-container h1 {
+          font-size: 2em;
+     }
+
+     .content-header span {
+          line-height: 1.3em;
+     }
+}
+
+/* ----------------------------------------- */
+/* 📌 TABLE RESPONSIVENESS                   */
+/* ----------------------------------------- */
+
+@media (max-width: 700px) {
+
+     table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+          border-radius: 4px;
+     }
+
+     th,
+     td {
+          font-size: 0.9em;
+          padding: 6px;
+     }
+}

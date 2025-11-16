@@ -24,6 +24,7 @@ input#title {
      font-size: 3em;
      font-weight: 500;
      color: var(--green);
+     width: 100%;
 }
 
 div.line-1 {

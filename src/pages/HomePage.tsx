@@ -6,7 +6,9 @@ const HomePage = () => {
      return (
           <>
                <NavBar />
-               <ArticleList />
+               <main>
+                    <ArticleList />
+               </main>
                <Footer />
           </>
      )

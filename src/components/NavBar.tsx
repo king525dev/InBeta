@@ -1,9 +1,12 @@
-import React from "react";
+import { Link } from 'react-router-dom';
 
 const NavBar = () => {
   return (
     <nav>
-      <span className="logo">InBeta<span>_</span></span>
+      <Link to="/">
+        <span className="logo">InBeta<span>_</span></span>
+      </Link>
+      
       <div className="nav-links">
         <a href="https://github.com/king525dev" target="_blank" aria-label="GitHub">
           <i className="fa-brands fa-github"></i>
