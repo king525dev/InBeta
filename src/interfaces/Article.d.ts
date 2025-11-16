@@ -1,3 +1,5 @@
+import type { FieldValue } from "firebase/firestore";
+
 interface Article {
      id: string,
      title: string,
@@ -5,8 +7,9 @@ interface Article {
      tag: string, 
      author: string,
      description: string,
-     keywords: Array<Text>,
-     link: string
+     keywords: string,
+     link: string,
+     createdAt: FieldValue
 }
 
 export default Article;

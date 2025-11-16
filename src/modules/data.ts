@@ -4,6 +4,7 @@ import {
      collection,
      getDocs,
      getDoc,
+     serverTimestamp
 } from "firebase/firestore";
 import db from './firebase.ts';
 import type Article from '../interfaces/Article';
@@ -42,4 +43,4 @@ const readDoc = async (id: string) => {
 }
 
 
-export default { readData, uploadData, readDoc }
+export default { readData, uploadData, readDoc, serverTimestamp }
