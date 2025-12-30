@@ -2,6 +2,7 @@
      display: flex;
      flex-direction: row;
      justify-content: space-between;
+     margin-bottom: 3em;
 }
 
 .content-header .author {
@@ -16,6 +17,7 @@
      font-size: 80%;
      padding: 0.3em 1em;
      border-radius: 10%;
+     font-weight: 800;
 }
 
 .essay {

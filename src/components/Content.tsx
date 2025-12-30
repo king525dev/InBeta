@@ -14,7 +14,7 @@ const Content = ({ article }: { article: Article }) => {
           h1: ({ node: _, ...props }) => (
                <>
                     <h1 {...props} />
-                    <ContentHeader author={article.author} date={article.date}/>
+                    <ContentHeader author={article.author} date={article.date} tag={article.tag} />
                </>
           ),
      }
