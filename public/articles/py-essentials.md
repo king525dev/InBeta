@@ -2,15 +2,11 @@
 
 For most of my developer life, I have used JavaScript. Though the language isn't perfect,  I have still grown accustomed to the syntax and perks which the language displays. This makes integrating into languages like Python a bit weird because some things are excessively difficult in Python that are quite seamless to me in JavaScript (no, its not just the indentations and lack of curly braces). Anyway, I have decided to collate all of these simple tasks here so that I can reference them later.
 
-
-
 In this article, I am going to cover:
 
 - Virtual Environments
 
 - Creating a Package
-  
-  
 
 ---
 
@@ -83,6 +79,12 @@ You can install everything in the `requirements.txt` file with this command:
 pip install -r requirements.txt
 ```
 
+Or you can store all the dependencies you have installed in a `requirements.txt` file using this command: 
+
+```bash
+pip freeze > requirements.txt
+```
+
 ##### 4. **Deactivate the Virtual Environment**
 
 Once you’re done working, you can deactivate the virtual environment:
@@ -120,8 +122,6 @@ venv/
 * **lib**: Where the installed libraries go.
 * **include**: Not often used by most users; it’s for low-level stuff like building extensions.
 * **pyvenv.cfg**: This is a small configuration file that tracks the version of Python being used, so the virtual environment knows which Python interpreter to use.
-
-
 
 ---
 
@@ -198,8 +198,6 @@ from my_package import helpers
 
 Because `my_package` is in the same directory as `main.py`.
 
-
-
 ### Setting Up a Package (Step by Step)
 
 #### 1. Create the Package Folder
@@ -240,8 +238,6 @@ def shout(text):
     return text.upper()
 ```
 
-
-
 #### 4. Import and Use the Package
 
 ```python
@@ -272,8 +268,6 @@ Python:
 
 #### Common Uses of `__init__.py`
 
-
-
 ##### 1. Marking a Directory as a Package
 
 The most basic use:
@@ -283,8 +277,6 @@ The most basic use:
 ```
 
 Empty, but essential.
-
-
 
 ##### 2. Exposing a Clean API
 
@@ -308,8 +300,6 @@ from my_package import add
 ```
 
 Cleaner and more user-friendly.
-
-
 
 ##### 3. Controlling What Gets Imported (`__all__`)
 
@@ -426,5 +416,3 @@ Now you can import it anywhere:
 ```python
 import my_package
 ```
-
-
