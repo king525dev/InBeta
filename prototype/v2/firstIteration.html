@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>inBeta — personal blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #fafaf8;
+            --foreground: #111111;
+            --muted: #666666;
+            --border: #d4d4d4;
+            --accent: #000000;
+            --green: #2d8f5e;
+            --green-hover: #237a4e;
+            --green-dark: #1e5f3c;
+            --radius: 6px;
+            --transition: 0.2s ease;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+        }
+
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ── Container (wider) ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ── HEADER / NAV (green console bar) ── */
+        .site-header {
+            background: var(--green);
+            padding: 20px 0 18px;
+            border-bottom: 2px solid var(--green-dark);
+            position: relative;
+        }
+
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 4px, transparent 4px, transparent 8px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand__name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            font-family: var(--mono);
+        }
+
+        .brand__name span {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+        }
+
+        .brand__badge {
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.08em;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius);
+            color: rgba(255, 255, 255, 0.8);
+            transition: color var(--transition), background var(--transition);
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .social-links svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ── Main Layout Grid ── */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 48px;
+            padding-top: 28px;
+            padding-bottom: 20px;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* ── Search ── */
+        .search-section {
+            /* no extra padding, handled by grid */
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            pointer-events: none;
+            stroke-width: 2;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 16px 11px 44px;
+            font-size: 0.9rem;
+            font-family: var(--mono);
+            color: var(--foreground);
+            background: var(--background);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            appearance: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--muted);
+            font-weight: 400;
+            font-family: var(--font);
+        }
+
+        .search-input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(45, 143, 94, 0.12);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: var(--radius);
+            transition: color var(--transition);
+            display: none;
+            line-height: 1;
+            font-family: var(--font);
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        .search-clear:hover {
+            color: var(--foreground);
+        }
+
+        /* ── Categories ── */
+        .categories-section {
+            /* spacing handled by sidebar flex gap */
+        }
+
+        .categories-scroll {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 4px;
+        }
+
+        .category-btn {
+            flex-shrink: 0;
+            padding: 8px 18px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: var(--mono);
+            color: var(--muted);
+            background: transparent;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: color var(--transition), background var(--transition), border-color var(--transition);
+            user-select: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            text-align: left;
+        }
+
+        .category-btn:hover {
+            color: var(--foreground);
+            border-color: var(--foreground);
+        }
+
+        .category-btn.active {
+            color: #ffffff;
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .category-btn[data-category="all"].active {
+            color: #ffffff;
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        /* ── Feed ── */
+        .feed-section {
+            padding-bottom: 24px;
+        }
+
+        .feed-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px dashed var(--border);
+            padding-bottom: 12px;
+        }
+
+        .feed-count {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 500;
+            font-family: var(--mono);
+        }
+
+        .feed-count span {
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* ── Article Card (console style) ── */
+        .article-card {
+            padding: 28px 0;
+            border-bottom: 2px dashed var(--border);
+            transition: padding var(--transition);
+            position: relative;
+        }
+
+        .article-card:first-of-type {
+            padding-top: 0;
+        }
+
+        .article-card:last-of-type {
+            border-bottom: none;
+        }
+
+        .article-card__title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--green-dark);
+            transition: color var(--transition);
+            margin-bottom: 6px;
+            font-family: var(--mono);
+        }
+
+        .article-card__title a {
+            color: inherit;
+        }
+
+        .article-card__title a:hover {
+            color: var(--green);
+        }
+
+        .article-card__meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 14px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .article-card__meta .dot {
+            color: var(--border);
+            font-weight: 300;
+        }
+
+        .article-card__category {
+            display: inline-block;
+            padding: 1px 12px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: rgba(45, 143, 94, 0.1);
+            color: var(--green-dark);
+            border: 1px solid rgba(45, 143, 94, 0.15);
+        }
+
+        .article-card__category.tutorial {
+            background: rgba(180, 90, 43, 0.08);
+            color: #b45a2b;
+            border-color: rgba(180, 90, 43, 0.15);
+        }
+
+        .article-card__category.essay {
+            background: rgba(43, 94, 143, 0.08);
+            color: #2b5e8f;
+            border-color: rgba(43, 94, 143, 0.15);
+        }
+
+        .article-card__category.notes {
+            background: rgba(122, 75, 158, 0.08);
+            color: #7a4b9e;
+            border-color: rgba(122, 75, 158, 0.15);
+        }
+
+        .article-card__excerpt {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 6px;
+        }
+
+        .article-card__excerpt a {
+            color: inherit;
+        }
+
+        .article-card__excerpt a:hover {
+            color: var(--foreground);
+        }
+
+        .article-card__read-more {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--green);
+            transition: color var(--transition);
+            display: inline-block;
+            font-family: var(--mono);
+        }
+
+        .article-card__read-more:hover {
+            color: var(--green-dark);
+        }
+
+        /* ── No results ── */
+        .no-results {
+            text-align: center;
+            padding: 56px 0 40px;
+            color: var(--muted);
+        }
+
+        .no-results__icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: block;
+            font-family: var(--mono);
+        }
+
+        .no-results__title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 4px;
+            font-family: var(--mono);
+        }
+
+        .no-results__sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* ── Load More ── */
+        .load-more-wrap {
+            display: flex;
+            justify-content: center;
+            padding-top: 32px;
+            padding-bottom: 8px;
+        }
+
+        .load-more-btn {
+            padding: 10px 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: var(--mono);
+            color: var(--foreground);
+            background: transparent;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform var(--transition);
+            user-select: none;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .load-more-btn:hover {
+            background: var(--green);
+            border-color: var(--green);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .load-more-btn:active {
+            transform: translateY(0);
+        }
+
+        .load-more-btn.hidden {
+            display: none;
+        }
+
+        /* ── Footer ── */
+        .site-footer {
+            margin-top: auto;
+            padding: 32px 0 28px;
+            border-top: 2px dashed var(--border);
+            background: #f5f5f2;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-family: var(--mono);
+        }
+
+        .footer-copy a {
+            font-weight: 500;
+            color: var(--green-dark);
+            transition: color var(--transition);
+        }
+
+        .footer-copy a:hover {
+            color: var(--green);
+        }
+
+        .subscribe-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 24px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: var(--mono);
+            color: #ffffff;
+            background: var(--green-dark);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background var(--transition), transform var(--transition);
+            user-select: none;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .subscribe-btn:hover {
+            background: var(--green);
+            transform: translateY(-1px);
+        }
+
+        .subscribe-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ── Newsletter Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--background);
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 36px 32px 32px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
+            transform: translateY(12px) scale(0.97);
+            transition: transform 0.25s ease;
+            border: 1px solid var(--border);
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal__close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius);
+            transition: color var(--transition), background var(--transition);
+            font-family: var(--font);
+        }
+
+        .modal__close:hover {
+            color: var(--foreground);
+            background: var(--border);
+        }
+
+        .modal__title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            color: var(--foreground);
+            font-family: var(--mono);
+        }
+
+        .modal__sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modal__form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal__form label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--foreground);
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .modal__form input {
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            font-family: var(--mono);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            transition: border-color var(--transition);
+            width: 100%;
+            background: #ffffff;
+        }
+
+        .modal__form input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(45, 143, 94, 0.1);
+        }
+
+        .modal__form .modal__submit {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: var(--mono);
+            color: #fff;
+            background: var(--green-dark);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background var(--transition);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .modal__form .modal__submit:hover {
+            background: var(--green);
+        }
+
+        .modal__success {
+            display: none;
+            text-align: center;
+            padding: 12px 0;
+            color: var(--green);
+            font-weight: 500;
+            font-family: var(--mono);
+        }
+
+        .modal__success.visible {
+            display: block;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 868px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 20px;
+            }
+
+            .search-section {
+                flex: 1 1 200px;
+            }
+
+            .categories-section {
+                flex: 2 1 200px;
+            }
+
+            .categories-scroll {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .category-btn {
+                text-align: center;
+                flex: 1 0 auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .site-header {
+                padding: 16px 0 14px;
+            }
+
+            .header-inner {
+                flex-direction: row;
+                gap: 8px 12px;
+            }
+
+            .brand__name {
+                font-size: 1.1rem;
+            }
+
+            .brand__badge {
+                font-size: 0.5rem;
+                padding: 1px 8px;
+            }
+
+            .social-links {
+                gap: 2px;
+            }
+
+            .social-links a {
+                width: 32px;
+                height: 32px;
+            }
+
+            .social-links svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            .search-input {
+                font-size: 0.85rem;
+                padding: 9px 12px 9px 38px;
+            }
+
+            .search-wrapper svg {
+                left: 11px;
+                width: 16px;
+                height: 16px;
+            }
+
+            .category-btn {
+                font-size: 0.7rem;
+                padding: 5px 14px;
+            }
+
+            .article-card__title {
+                font-size: 1.15rem;
+            }
+
+            .article-card__meta {
+                font-size: 0.7rem;
+                gap: 4px 10px;
+            }
+
+            .article-card__excerpt {
+                font-size: 0.88rem;
+            }
+
+            .modal {
+                padding: 28px 20px 24px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .categories-scroll {
+                gap: 6px;
+            }
+
+            .category-btn {
+                font-size: 0.65rem;
+                padding: 4px 12px;
+            }
+
+            .article-card__title {
+                font-size: 1.05rem;
+            }
+
+            .brand__name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER / NAV (green console bar) ─── -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="brand">
+                    <span class="brand__name">inBeta<span>_</span></span>
+                    <span class="brand__badge">v2</span>
+                </div>
+                <div class="social-links">
+                    <!-- GitHub -->
+                    <a href="#" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1.01.07 1.54 1.04 1.54 1.04.9 1.54 2.36 1.1 2.94.84.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02a9.68 9.68 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <!-- Email -->
+                    <a href="#" aria-label="Email">
+                        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </a>
+                    <!-- Website -->
+                    <a href="#" aria-label="Personal website">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── MAIN LAYOUT: SIDEBAR + CONTENT ─── -->
+    <div class="container">
+        <div class="layout-grid">
+
+            <!-- LEFT: SEARCH + CATEGORIES -->
+            <aside class="sidebar">
+                <section class="search-section">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Search articles…"
+                        autocomplete="off"
+                        />
+                        <button class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+                    </div>
+                </section>
+
+                <section class="categories-section">
+                    <div class="categories-scroll" id="categoriesContainer">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="notes">Notes</button>
+                        <button class="category-btn" data-category="essay">Essay</button>
+                        <button class="category-btn" data-category="tutorial">Tutorial</button>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT: ARTICLES FEED -->
+            <main class="content">
+                <section class="feed-section">
+                    <div class="feed-header">
+                        <div class="feed-count">
+                            <span id="visibleCount">0</span> articles
+                        </div>
+                    </div>
+                    <div class="article-list" id="articleList">
+                        <!-- Articles injected by JS -->
+                    </div>
+                    <div class="no-results" id="noResults" style="display:none;">
+                        <span class="no-results__icon">␀</span>
+                        <div class="no-results__title">No results found</div>
+                        <div class="no-results__sub">Try adjusting your search or filter.</div>
+                    </div>
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn" id="loadMoreBtn">Load More</button>
+                    </div>
+                </section>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-copy">
+                    &copy; 2025 <a href="#">inBeta</a> — built with <span style="color:var(--green);">␛</span> and <span style="color:var(--green);">⌨</span>
+                </div>
+                <button class="subscribe-btn" id="subscribeBtn">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── NEWSLETTER MODAL ─── -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal__close" id="modalClose" aria-label="Close modal">&times;</button>
+            <div class="modal__title">✉️ stay in the loop</div>
+            <div class="modal__sub">Get the latest articles delivered to your inbox. No spam, ever.</div>
+            <form class="modal__form" id="subscribeForm" novalidate>
+                <label for="modalEmail">Email address</label>
+                <input type="email" id="modalEmail" placeholder="you@example.com" required />
+                <button type="submit" class="modal__submit">Subscribe</button>
+                <div class="modal__success" id="modalSuccess">✓ You're subscribed. Welcome.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ─── DATA ───
+        const articlesData = [{
+            id: 1,
+            title: 'Understanding Distributed Systems',
+            excerpt: 'A practical introduction to distributed systems, tradeoffs, and common patterns you\'ll encounter when building for scale.',
+            date: '2025-02-12',
+            category: 'tutorial',
+            readingTime: '8 min read',
+            tags: ['systems', 'architecture']
+        }, {
+            id: 2,
+            title: 'The Art of Writing Clean Code',
+            excerpt: 'Why readability matters more than cleverness. A look at naming, functions, and the long-term value of code that tells a story.',
+            date: '2025-02-08',
+            category: 'essay',
+            readingTime: '6 min read',
+            tags: ['clean-code', 'craftsmanship']
+        }, {
+            id: 3,
+            title: 'Reflections on a Semester of Building',
+            excerpt: 'What I learned from shipping three side projects while juggling exams, deadlines, and the occasional existential crisis.',
+            date: '2025-01-28',
+            category: 'notes',
+            readingTime: '5 min read',
+            tags: ['personal', 'growth']
+        }, {
+            id: 4,
+            title: 'Getting Started with Go',
+            excerpt: 'A beginner-friendly walkthrough of Go\'s syntax, tooling, and philosophy. Perfect for developers coming from Python or JavaScript.',
+            date: '2025-01-20',
+            category: 'tutorial',
+            readingTime: '10 min read',
+            tags: ['go', 'backend']
+        }, {
+            id: 5,
+            title: 'On Curiosity and Learning in Public',
+            excerpt: 'Why sharing your unfinished work is a superpower. Notes on building an audience as a student and why imperfect is better than invisible.',
+            date: '2025-01-14',
+            category: 'essay',
+            readingTime: '7 min read',
+            tags: ['learning', 'community']
+        }, {
+            id: 6,
+            title: 'My 2025 Reading List',
+            excerpt: 'A collection of books, essays, and papers that have shaped how I think about software, design, and life. Updated quarterly.',
+            date: '2025-01-05',
+            category: 'notes',
+            readingTime: '3 min read',
+            tags: ['books', 'recommendations']
+        }, {
+            id: 7,
+            title: 'Building a CLI Tool in Rust',
+            excerpt: 'Step-by-step guide to building a fast, ergonomic command-line tool using Rust. We\'ll cover error handling, dependencies, and distribution.',
+            date: '2024-12-18',
+            category: 'tutorial',
+            readingTime: '12 min read',
+            tags: ['rust', 'cli']
+        }, {
+            id: 8,
+            title: 'The Quiet Power of Consistency',
+            excerpt: 'Small daily habits compound into extraordinary results. A personal reflection on showing up even when motivation runs dry.',
+            date: '2024-12-10',
+            category: 'essay',
+            readingTime: '5 min read',
+            tags: ['habits', 'mindset']
+        }, {
+            id: 9,
+            title: 'What I Learned at My First Hackathon',
+            excerpt: 'Sleepless nights, broken keyboards, and a working prototype. The lessons that stuck with me long after the prizes were handed out.',
+            date: '2024-12-02',
+            category: 'notes',
+            readingTime: '6 min read',
+            tags: ['hackathon', 'teamwork']
+        }, {
+            id: 10,
+            title: 'Designing for Developers',
+            excerpt: 'How to build UI components that developers love to use. Practical advice on API design, documentation, and developer experience.',
+            date: '2024-11-22',
+            category: 'tutorial',
+            readingTime: '9 min read',
+            tags: ['design', 'dx']
+        }, {
+            id: 11,
+            title: 'A Letter to My Future Self',
+            excerpt: 'A candid reflection on fears, ambitions, and the messy middle of growing up. Written at 20, meant to be read at 25.',
+            date: '2024-11-14',
+            category: 'essay',
+            readingTime: '4 min read',
+            tags: ['personal', 'future']
+        }, {
+            id: 12,
+            title: 'Why I Write',
+            excerpt: 'Clarifying my thoughts, connecting with others, and leaving a trail of breadcrumbs for my future self. The many reasons I keep a blog.',
+            date: '2024-11-05',
+            category: 'notes',
+            readingTime: '5 min read',
+            tags: ['writing', 'meta']
+        }];
+
+        // ─── STATE ───
+        let state = {
+            category: 'all',
+            search: '',
+            visibleCount: 6,
+            perPage: 4,
+            subscribed: false,
+        };
+
+        // ─── DOM refs ───
+        const articleList = document.getElementById('articleList');
+        const visibleCountEl = document.getElementById('visibleCount');
+        const noResultsEl = document.getElementById('noResults');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        const subscribeForm = document.getElementById('subscribeForm');
+        const modalSuccess = document.getElementById('modalSuccess');
+        const modalEmail = document.getElementById('modalEmail');
+
+        // ─── HELPERS ───
+        function getFilteredArticles() {
+            let list = [...articlesData];
+
+            // Category filter
+            if (state.category !== 'all') {
+                list = list.filter(a => a.category === state.category);
+            }
+
+            // Search filter
+            if (state.search.trim()) {
+                const q = state.search.trim().toLowerCase();
+                list = list.filter(a =>
+                    a.title.toLowerCase().includes(q) ||
+                    a.excerpt.toLowerCase().includes(q) ||
+                    a.category.toLowerCase().includes(q) ||
+                    a.tags.some(t => t.toLowerCase().includes(q))
+                );
+            }
+
+            // Sort: newest first
+            list.sort((a, b) => new Date(b.date) - new Date(a.date));
+            return list;
+        }
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function categoryLabel(cat) {
+            return cat.charAt(0).toUpperCase() + cat.slice(1);
+        }
+
+        function categoryClass(cat) {
+            return cat;
+        }
+
+        function renderArticles() {
+            const filtered = getFilteredArticles();
+            const total = filtered.length;
+            const visible = Math.min(state.visibleCount, total);
+
+            // Update count
+            visibleCountEl.textContent = visible;
+
+            // Show/hide no results
+            if (total === 0) {
+                noResultsEl.style.display = 'block';
+                loadMoreBtn.classList.add('hidden');
+                articleList.innerHTML = '';
+                return;
+            }
+            noResultsEl.style.display = 'none';
+
+            // Slice
+            const slice = filtered.slice(0, visible);
+
+            // Build HTML
+            let html = '';
+            slice.forEach((article, index) => {
+                const dateFormatted = formatDate(article.date);
+                const catLabel = categoryLabel(article.category);
+                const catClass = categoryClass(article.category);
+
+                html += `
+                    <article class="article-card" data-index="${index}">
+                        <h2 class="article-card__title">
+                            <a href="#">${article.title}</a>
+                        </h2>
+                        <div class="article-card__meta">
+                            <span>${dateFormatted}</span>
+                            <span class="dot">·</span>
+                            <span class="article-card__category ${catClass}">${catLabel}</span>
+                            <span class="dot">·</span>
+                            <span>${article.readingTime}</span>
+                        </div>
+                        <div class="article-card__excerpt">
+                            <a href="#">${article.excerpt}</a>
+                        </div>
+                        <a href="#" class="article-card__read-more">more…</a>
+                    </article>
+                `;
+            });
+
+            articleList.innerHTML = html;
+
+            // Show/hide load more
+            if (visible < total) {
+                loadMoreBtn.classList.remove('hidden');
+            } else {
+                loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        function resetVisible() {
+            state.visibleCount = 6;
+            renderArticles();
+        }
+
+        // ─── SEARCH ───
+        searchInput.addEventListener('input', function() {
+            state.search = this.value;
+            resetVisible();
+            searchClear.classList.toggle('visible', this.value.length > 0);
+        });
+
+        searchClear.addEventListener('click', function() {
+            searchInput.value = '';
+            state.search = '';
+            searchClear.classList.remove('visible');
+            resetVisible();
+            searchInput.focus();
+        });
+
+        // ─── CATEGORIES ───
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                state.category = this.dataset.category;
+                resetVisible();
+            });
+        });
+
+        // ─── LOAD MORE ───
+        loadMoreBtn.addEventListener('click', function() {
+            const filtered = getFilteredArticles();
+            const remaining = filtered.length - state.visibleCount;
+            const add = Math.min(state.perPage, remaining);
+            state.visibleCount += add;
+            renderArticles();
+        });
+
+        // ─── NEWSLETTER MODAL ───
+        function openModal() {
+            modalOverlay.classList.add('open');
+            modalSuccess.classList.remove('visible');
+            subscribeForm.reset();
+            modalEmail.focus();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        subscribeBtn.addEventListener('click', openModal);
+
+        modalClose.addEventListener('click', closeModal);
+
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        subscribeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = modalEmail.value.trim();
+            if (email && email.includes('@') && email.includes('.')) {
+                modalSuccess.classList.add('visible');
+                modalEmail.disabled = true;
+                this.querySelector('.modal__submit').disabled = true;
+                this.querySelector('.modal__submit').textContent = '✓ Subscribed';
+                setTimeout(() => {
+                    closeModal();
+                    modalEmail.disabled = false;
+                    this.querySelector('.modal__submit').disabled = false;
+                    this.querySelector('.modal__submit').textContent = 'Subscribe';
+                    modalSuccess.classList.remove('visible');
+                    subscribeForm.reset();
+                }, 2000);
+            } else {
+                modalEmail.focus();
+                modalEmail.style.borderColor = '#d14545';
+                setTimeout(() => {
+                    modalEmail.style.borderColor = '';
+                }, 600);
+            }
+        });
+
+        // ─── KEYBOARD SHORTCUT: Ctrl+K / Cmd+K ───
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+            }
+        });
+
+        // ─── INIT ───
+        renderArticles();
+    </script>
+
+</body>
+</html>
