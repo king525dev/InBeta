@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+    <defs>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&amp;display=swap');
+            
+            .bg-square {
+                fill: #111111; /* var(--black) */
+                rx: 16px;      /* Very minimal, sharp corner smoothing */
+            }
+            .icon-text {
+                font-family: 'Courier New', 'Courier', 'Courier Prime', monospace;
+                font-weight: 700;
+                font-size: 380px;
+                fill: #f9fafb; /* var(--white) */
+                user-select: none;
+            }
+            .icon-cursor {
+                fill: #27974f; /* var(--green) */
+            }
+        </style>
+    </defs>
+    <rect width="512" height="512" class="bg-square" />
+    
+    <text x="50%" y="375" text-anchor="middle" class="icon-text">I<tspan class="icon-cursor">_</tspan></text>
+</svg>

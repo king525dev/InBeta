@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Logo Tests</title>
+     <style>
+          :root {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+               font-size: 10px;
+               scroll-behavior: smooth;
+
+               --white: #f9fafb;
+               --black: #111;
+               --green: #27974f;
+               --essay-bg: #fef9c3;
+               --essay-font: #854d0e;
+               --tutorial-bg: #fee2e2;
+               --tutorial-font: #991b1b;
+               --notes-bg: #e2effe;
+               --notes-font: #1b4f99;
+
+               --main-font: 'Roboto Mono', 'Courier', monospace;
+               --logo-font: 'Courier New', 'Courier', monospace;
+          }
+
+          .logo {
+               font-weight: 600;
+               font-family: var(--logo-font);
+               color: var(--black);
+               cursor: pointer;
+          }
+
+          .logo span {
+               color: var(--green);
+          }
+
+          .logo-blink span {
+               color: var(--green);
+               animation: blink 1s step-end infinite;
+          }
+
+          @keyframes blink {
+               from, to { color: transparent; }
+               50% { color: var(--green); }
+          }
+
+          .logo-block {
+               display: inline-flex;
+               align-items: center;
+          }
+
+          .logo-block span {
+               background-color: var(--green);
+               width: 1ch; /* Exactly the width of one character */
+               height: 1.2em;
+               display: inline-block;
+               margin-left: 2px;
+               animation: blink 1s step-end infinite; /* Reuses the blink animation from Iteration 1 */
+          }
+
+          
+     </style>
+</head>
+<body>
+     <span class="logo">InBeta<span>_</span></span>
+     <span class="logo logo-blink">InBeta<span>_</span></span>
+     <span class="logo logo-block">InBeta<span>&nbsp;</span></span>
+</body>
+</html>

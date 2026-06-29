@@ -1,5 +1,7 @@
 # How to Learn a New Language: JavaScript
 
+Recently, I had a university project where we were told to write about any specific programming language we wanted, and I found it fascinating that many concepts that a specific language uses can be applied across multiple programming. So, for fun, I am going to start a series where I post the fundamentals of a programming language as if I were writing a paper/report on it. So, we're starting with the language I initially wrote the report on and my favourite language; **JavaScript**.
+
 ## Conceptual Document Tree
 
 ```
@@ -45,8 +47,6 @@ Programming Concepts
 ## Abstract
 
 JavaScript is a high-level, interpreted programming language created as a scripting language primarily for the purpose of adding scripting functionality to webpages1. It has since evolved from a scripting language into a fully-fledged programming language used in both client-side and server-side applications. Unlike stricter, statically typed languages, JavaScript is weak, dynamically typed and supports multiple paradigms, including event-driven, functional, and imperative styles3. This guide provides a structural overview of its core concepts mapping standard programming theory to JavaScript's specific implementation.
-
-
 
 ---
 
@@ -169,8 +169,6 @@ function checkScope() {
 }
 ```
 
-
-
 > **Note:** `var` is an old keyword and is only maintained because of its use in legacy code. It is better advised to use the newer, block-scoped keywords like `let` or `const` to avoid variables having scopes that are too wide .
 
 ### Identifiers
@@ -187,8 +185,6 @@ const abc123;
 ### Assignment
 
 The basic assignment operator is `=`, which assigns the value of the right operand to the left operand. Furthermore, JavaScript allows compound assignments, which are when an initial operation is done to the variable before the actual assignment.
-
-
 
 ```js
 let x = 10; // Assigns 10 to x
@@ -217,21 +213,15 @@ function add(a, b) {
 }
 ```
 
-
-
 This is called Declaring a Function; it is the standard way to declare a function. A function can also be defined in a variable as an expression using the arrow syntax.
 
 ```js
 const multiply = (a, b) => a * b;
 ```
 
-
-
 Furthermore, you can pass in parameters using two different methods:
 
 **BY-VALUE:** Primitives (numbers and Boolean values) are passed by value. Changing the parameter inside the function does not affect the original variable .
-
-
 
 ```js
 function test(x) {
@@ -470,8 +460,6 @@ function checkScope() {
     console.log(blockScoped);     // Error: blockScoped is not defined
 }
 ```
-
-
 
 ### Identifiers
 
@@ -800,8 +788,6 @@ JavaScript is single-threaded, but it handles asynchronous operations (like fetc
 
 A Promise represents a value that may be available now, in the future, or never. It prevents "callback hell" by chaining operations.
 
-
-
 ```js
 const fetchData = new Promise((resolve, reject) => {
     let success = true;
@@ -937,8 +923,6 @@ catch (error) {
 }
 ```
 
-
-
 **Common Errors:** `ReferenceError`, `TypeError`, `RangeError`, `SyntaxError`. You can also manually `throw` errors to enforce constraints.
 
 | Error Type       | Description           |
@@ -958,5 +942,3 @@ function divide(a, b) {
 ```
 
 [*1st Year Project: University of Glasgow*]([UoG/How to learn a new language/HowToLearnJavaScript-OreAjibade.pdf at main · king525dev/UoG](https://github.com/king525dev/UoG/blob/main/How%20to%20learn%20a%20new%20language/HowToLearnJavaScript-OreAjibade.pdf))
-
-

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="100%" height="100%">
+    <defs>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&amp;display=swap');
+            
+            .logo-text {
+                font-family: 'Courier New', 'Courier', 'Courier Prime', monospace;
+                font-weight: 600;
+                font-size: 32px;
+                fill: #111111;
+                user-select: none;
+            }
+            .cursor {
+                fill: #27974f;
+            }
+        </style>
+    </defs>
+    <text x="10" y="36" class="logo-text">InBeta<tspan class="cursor">_</tspan></text>
+</svg>
