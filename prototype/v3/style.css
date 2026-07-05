@@ -482,6 +482,12 @@ body::before {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  align-content: flex-start;
+}
+
+/* Tag section grows to fill remaining sidebar height */
+.sidebar-section:has(#tag-cloud) {
+  flex: 1;
 }
 
 .tag-pill {
@@ -500,64 +506,6 @@ body::before {
   color: var(--green);
   border-color: var(--green);
   background: rgba(39,151,79,0.07);
-}
-
-/* Accordion */
-.accordion {
-  border-top: 1px solid var(--border);
-}
-
-.accordion-item {
-  border-bottom: 1px solid var(--border-dim);
-}
-.accordion-item:last-child { border-bottom: none; }
-
-.accordion-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 12px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  color: var(--foreground);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: color var(--snap), background var(--snap);
-}
-
-.accordion-trigger::after {
-  content: '+';
-  color: var(--green);
-  font-size: 1rem;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.accordion-trigger:hover {
-  color: var(--green);
-  background: rgba(39,151,79,0.05);
-}
-
-.accordion-item.is-open .accordion-trigger::after { content: '−'; }
-
-.accordion-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.25s cubic-bezier(0,0,0.2,1), padding 0.25s;
-  font-family: var(--main-font);
-  font-size: 0.75rem;
-  color: var(--muted);
-  line-height: 1.6;
-  padding: 0 12px;
-}
-
-.accordion-item.is-open .accordion-body {
-  max-height: 200px;
-  padding: 6px 12px 10px;
 }
 
 /* ── FEED ── */
