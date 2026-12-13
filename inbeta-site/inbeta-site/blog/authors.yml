@@ -1,0 +1,7 @@
+# Authors are referenced from post front matter with `authors: [key]`.
+# ✏ FILL: replace with your real details. image_url is optional.
+king525dev:
+  name: king525dev
+  title: Author of inBeta
+  url: https://github.com/king525dev
+  image_url: https://github.com/king525dev.png
