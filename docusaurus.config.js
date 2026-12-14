@@ -10,7 +10,7 @@ const config = {
 
   // ✏ FILL: your real production URL
   url: 'https://king525dev.github.io',
-  baseUrl: '/inbeta/',
+  baseUrl: '/InBeta/',
   organizationName: 'king525dev',
   projectName: 'inbeta',
 
