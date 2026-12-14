@@ -9,8 +9,8 @@ const config = {
   favicon: 'img/favicon.ico',
 
   // ✏ FILL: your real production URL
-  url: 'https://inbeta.example.com',
-  baseUrl: '/',
+  url: 'https://king525dev.github.io',
+  baseUrl: '/inbeta/',
   organizationName: 'king525dev',
   projectName: 'inbeta',
 
