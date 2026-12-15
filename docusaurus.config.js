@@ -9,11 +9,11 @@ const config = {
   favicon: 'img/favicon.ico',
 
   // ✏ FILL: your real production URL
-  url: 'https://king525dev.github.io',
-  baseUrl: '/InBeta/',
+  url: 'https://king525dev.github.io/InBeta',
+  baseUrl: '/',
   organizationName: 'king525dev',
-  projectName: 'inbeta',
-
+  projectName: 'InBeta',
+  trailingSlash: false,
   onBrokenLinks: 'throw',
 
   // Treat .md files as plain Markdown (not MDX), so things like "<" or "{" in
